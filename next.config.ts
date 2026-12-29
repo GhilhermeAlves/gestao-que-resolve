@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
+const repoName = "gestao-que-resolve";
+
 const nextConfig: NextConfig = {
+  output: "export",
+  basePath: `/${repoName}`,
+  trailingSlash: true,
   images: {
     unoptimized: true,
   },
