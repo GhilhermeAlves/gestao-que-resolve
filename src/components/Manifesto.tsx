@@ -38,20 +38,27 @@ function ScrubWord({
   total: number;
   progress: MotionValue<number>;
 }) {
-  const start = index / total;
-  const end = start + 1 / total;
-  const opacity = useTransform(progress, [start * 0.72, end * 0.88], [0.22, 1]);
+  // Distribui o acendimento de 0% até 85% da faixa de leitura,
+  // garantindo que todas as palavras cheguem a opacity 1 com folga na tela.
+  const rangeStart = (index / total) * 0.72;
+  const rangeEnd = rangeStart + 0.18;
+  const opacity = useTransform(progress, [rangeStart, rangeEnd], [0.28, 1], {
+    clamp: true,
+  });
   const isAccent = word === "resolve." || word === "entrou-saiu-sobrou";
 
   return (
-    <motion.span
-      style={{ opacity }}
-      className={`mr-[0.26em] inline-block transition-colors ${
-        isAccent ? "text-[#FFD600]" : "text-[#FAFAFA]"
-      }`}
-    >
-      {word}
-    </motion.span>
+    <>
+      <motion.span
+        style={{ opacity }}
+        className={`inline-block transition-colors ${
+          isAccent ? "text-[#FFD600]" : "text-[#FAFAFA]"
+        }`}
+      >
+        {word}
+      </motion.span>
+      {index < total - 1 ? " " : ""}
+    </>
   );
 }
 
@@ -106,9 +113,17 @@ function AnimatedStat({
 
 export function Manifesto() {
   const sectionRef = useRef<HTMLElement>(null);
+  const textRef = useRef<HTMLHeadingElement>(null);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
+  });
+
+  // Progresso dedicado ao título para que 100% do texto fique claro ainda na área nobre da tela
+  const { scrollYProgress: textProgress } = useScroll({
+    target: textRef,
+    offset: ["start 90%", "end 45%"],
   });
 
   const [bgGearRot, setBgGearRot] = useState(0);
@@ -138,14 +153,17 @@ export function Manifesto() {
           <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#FFD600]">
             01 · Manifesto
           </p>
-          <h2 className="mt-5 font-display text-[clamp(2rem,4.6vw,4.15rem)] font-black leading-[1.06] tracking-[-0.03em]">
+          <h2
+            ref={textRef}
+            className="mt-5 font-display text-[clamp(2rem,4.6vw,4.15rem)] font-black leading-[1.06] tracking-[-0.03em]"
+          >
             {MANIFESTO_WORDS.map((word, idx) => (
               <ScrubWord
                 key={`${word}-${idx}`}
                 word={word}
                 index={idx}
                 total={MANIFESTO_WORDS.length}
-                progress={scrollYProgress}
+                progress={textProgress}
               />
             ))}
           </h2>
