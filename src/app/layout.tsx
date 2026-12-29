@@ -27,9 +27,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gestão que Resolve Facilities — 16 Soluções em um Só Lugar",
+  metadataBase: new URL("https://ghilhermealves.github.io/gestao-que-resolve/"),
+  title: "Gestão que Resolve Facilities",
   description:
-    "Consultoria de gestão, criação de sites, BPO financeiro, legalização de empresas, segurança do trabalho e muito mais em Uberlândia/MG e em todo o Brasil. Preço sob consulta e 1ª consultoria grátis.",
+    "Soluções em gestão empresarial, presença digital, rotina financeira e regularização em Uberlândia e região.",
   keywords: [
     "Gestão que Resolve Facilities",
     "consultoria de gestão Uberlândia",
@@ -40,11 +41,28 @@ export const metadata: Metadata = {
     "técnico de segurança do trabalho",
   ],
   openGraph: {
-    title: "Gestão que Resolve Facilities — 16 Soluções para o seu Negócio",
-    description:
-      "Ecossistema completo com atendimento humano de verdade. Uberlândia e região (presencial) e todo o Brasil (remoto).",
     type: "website",
     locale: "pt_BR",
+    url: "https://ghilhermealves.github.io/gestao-que-resolve/",
+    siteName: "Gestão que Resolve Facilities",
+    title: "Gestão que Resolve Facilities",
+    description:
+      "Conheça os 15 serviços para organizar, proteger e fazer o seu negócio crescer.",
+    images: [
+      {
+        url: "https://ghilhermealves.github.io/gestao-que-resolve/og-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Logo Gestão que Resolve Facilities",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gestão que Resolve Facilities",
+    description:
+      "Conheça os 15 serviços para organizar, proteger e fazer o seu negócio crescer.",
+    images: ["https://ghilhermealves.github.io/gestao-que-resolve/og-logo.png"],
   },
 };
 

@@ -1,6 +1,6 @@
 (() => {
 const p0 = "/gestao-que-resolve/_next/static/chunks/", p1 = "server/chunks/ssr/", p2 = "static/chunks/";
-const s = [p0+"3d0gjxmqfah05.js",p0+"41-isz5-jxnfx.js",p1+"[root-of-the-server]__1t5i7wnbx51o0._.js",p1+"src_context_11y0t971bqeut._.js",p1+"node_modules_next_dist_0y68ph3coqdsu._.js",p1+"src_components_SmoothScroll_tsx_16cp-7_diwfh-._.js",p1+"node_modules_01xbj_9zg44kw._.js",p0+"1uo_gtzo6rv8v.js",p1+"_1dxv0ez4cn7qh._.js",p2+"2_d8ve709kmna.css",p2+"3d0gjxmqfah05.js",p2+"41-isz5-jxnfx.js",p2+"1uo_gtzo6rv8v.js"];
+const s = [p0+"3d0gjxmqfah05.js",p0+"41-isz5-jxnfx.js",p1+"[root-of-the-server]__1t5i7wnbx51o0._.js",p1+"src_context_11y0t971bqeut._.js",p1+"node_modules_next_dist_0y68ph3coqdsu._.js",p1+"src_components_SmoothScroll_tsx_16cp-7_diwfh-._.js",p1+"node_modules_01xbj_9zg44kw._.js",p0+"1uo_gtzo6rv8v.js",p1+"_1dxv0ez4cn7qh._.js",p2+"1qamey7rn92r_.css",p2+"3d0gjxmqfah05.js",p2+"41-isz5-jxnfx.js",p2+"1uo_gtzo6rv8v.js"];
 const r = (...a) => { const parts = []; for (let i = 0; i < a.length; i += 2) parts.push(s.slice(a[i], a[i] + a[i + 1])); return parts.length === 1 ? parts[0] : [].concat(...parts); };
 const l = [[s[0],s[1]],[s[2],s[3],s[4],s[5]],[],[s[0],s[1],s[7]],r(2,4,8,1),[{"path":s[9],"inlined":false}],[s[10],s[11]]];
 const e = (id, chunks, async = false) => ({ id, name: "*", chunks, async }), n = (id, chunks, async) => ({ "*": e(id, chunks, async) });
